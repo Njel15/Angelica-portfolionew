@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f2ec">
+<meta name="robots" content="noindex,nofollow">
+<title>Portfolio Admin · OTFLW</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.admin-page{padding-block:clamp(36px,7vw,82px) 100px}.admin-page h1{font-size:clamp(46px,8vw,92px);line-height:.9;letter-spacing:-.075em;margin:30px 0 20px}.admin-lead{font-size:18px;max-width:760px;color:#55534d}.admin-panel{margin-top:35px;border:1px solid var(--line);padding:clamp(20px,4vw,38px);background:rgba(255,255,255,.25)}.admin-panel h2{font-size:27px;letter-spacing:-.04em;margin:0 0 14px}.admin-help{color:var(--muted);font-size:15px;max-width:760px}.admin-help li{margin:6px 0}.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-top:25px}.admin-field{display:grid;gap:7px;font-size:13px;letter-spacing:.04em}.admin-field.full{grid-column:1/-1}.admin-field input,.admin-field select,.admin-field textarea{font:inherit;font-size:16px;letter-spacing:0;padding:12px 13px;border:1px solid var(--line);border-radius:0;background:#fff;color:var(--ink);width:100%}.admin-field textarea{min-height:88px;resize:vertical}.admin-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:20px}.admin-button{font:inherit;font-size:15px;padding:12px 18px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}.admin-button.secondary{background:transparent;color:var(--ink)}.admin-button.danger{background:#a72820;border-color:#a72820}.admin-status{font-size:14px;color:var(--muted)}.admin-list{margin-top:45px}.admin-list-head{display:flex;justify-content:space-between;align-items:end;gap:16px;border-bottom:1px solid var(--line);padding-bottom:13px}.admin-list-head h2{margin:0;font-size:30px;letter-spacing:-.05em}.admin-project{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}.admin-project h3{margin:0;font-size:19px;letter-spacing:-.03em}.admin-project p{margin:4px 0 0;color:var(--muted);font-size:13px}.admin-project-actions{display:flex;gap:8px}.admin-project-actions button{font:inherit;padding:8px 11px;border:1px solid var(--line);background:transparent;cursor:pointer}.admin-project.hidden-item{opacity:.55}.admin-login[hidden],.admin-workspace[hidden]{display:none}.admin-token{font-family:ui-monospace,monospace}.admin-check{display:flex;gap:9px;align-items:center;font-size:14px}.admin-security{background:#ede9df;padding:16px 18px;margin-top:18px;font-size:14px;line-height:1.5;color:#54524c}.admin-security a{text-decoration:underline}.admin-pill{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--accent)}@media(max-width:650px){.admin-form{grid-template-columns:1fr}.admin-field.full{grid-column:1}.admin-project{grid-template-columns:1fr}.admin-project-actions{grid-column:1}.admin-list-head{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="wrap nav"><a class="brand" href="index.html#top">OTFLW<span>ADMIN</span></a><nav class="navlinks"><a href="index.html">View site ↗</a></nav></header>
+<main class="wrap admin-page">
+  <div class="eyebrow">OTFLW / Portfolio management</div>
+  <section id="login" class="admin-login">
+    <h1>Manage your<br><em>work.</em></h1>
+    <p class="admin-lead">Masukkan GitHub token sekali untuk membuka editor. Setelah login, token hanya disimpan sementara di browser ini dan dipakai untuk menyimpan perubahan ke portfolio online.</p>
+    <div class="admin-panel">
+      <h2>Connect GitHub</h2>
+      <div class="admin-security">
+        Buat fine-grained token di <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">GitHub Settings ↗</a>. Pilih hanya repository <strong>Angelica-portfolionew</strong> dan izin <strong>Contents: Read and write</strong>. Paste token di sini. Jangan kirim token lewat chat atau bagikan ke orang lain.
+      </div>
+      <form id="connect-form" class="admin-form">
+        <label class="admin-field full">GitHub token
+          <input class="admin-token" id="token-input" type="password" autocomplete="off" placeholder="github_pat_…" required>
+        </label>
+        <div class="admin-actions"><button class="admin-button" type="submit">Connect</button><span id="connect-status" class="admin-status" role="status"></span></div>
+      </form>
+    </div>
+  </section>
+  <section id="workspace" class="admin-workspace" hidden>
+    <div class="admin-actions"><span class="admin-pill">Connected to Angelica-portfolionew</span><button id="logout" class="admin-button secondary" type="button">Log out</button><span id="save-status" class="admin-status" role="status"></span></div>
+    <div class="admin-panel">
+      <h2 id="form-title">Add a project</h2>
+      <p class="admin-help">Tempel URL video YouTube atau Instagram. Simpan akan langsung memperbarui portfolio online setelah GitHub Pages selesai menerbitkan perubahan.</p>
+      <form id="project-form" class="admin-form">
+        <input id="project-id" type="hidden">
+        <label class="admin-field">Project title<input id="title" required maxlength="140"></label>
+        <label class="admin-field">Client / brand<input id="client" maxlength="100"></label>
+        <label class="admin-field">Category<select id="category" required>
+          <option value="events">Live & events</option><option value="beauty">Beauty & campaigns</option><option value="culinary">Food & hospitality</option><option value="architecture">Brand & spaces</option><option value="social">Social content</option><option value="longform">Long form</option><option value="wedding">Weddings</option><option value="director">Live direction</option><option value="showreel">Showreel</option>
+        </select></label>
+        <label class="admin-field">Video URL<input id="url" type="url" placeholder="https://…" required></label>
+        <label class="admin-field">Video shape<select id="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
+        <label class="admin-field full">Description / role<textarea id="description" maxlength="400"></textarea></label>
+        <label class="admin-check full"><input id="visible" type="checkbox" checked> Show this project on the portfolio</label>
+        <div class="admin-actions full"><button id="save-project" class="admin-button" type="submit">Save project online</button><button id="cancel-edit" class="admin-button secondary" type="button" hidden>Cancel edit</button><span id="form-status" class="admin-status" role="status"></span></div>
+      </form>
+    </div>
+    <section class="admin-list">
+      <div class="admin-list-head"><h2>Projects</h2><span id="project-total" class="admin-status"></span></div>
+      <div id="project-list"></div>
+    </section>
+  </section>
+</main>
+<script src="admin.js"></script>
+</body>
+</html>
