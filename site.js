@@ -10,6 +10,7 @@
     director: 'work-director.html', wedding: 'work-wedding.html', showreel: 'work-showreel.html',
     culinary: 'work-culinary.html', social: 'work-social.html', longform: 'work-longform.html'
   };
+  var order = ['events', 'beauty', 'culinary', 'architecture', 'social', 'longform', 'wedding', 'director', 'showreel'];
   function esc(value) {
     return String(value || '').replace(/[&<>"']/g, function (ch) {
       return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];
@@ -68,11 +69,11 @@
   function refresh(data) {
     var projects = (data.projects || []).filter(function (item) { return item.visible !== false; });
     var counts = {};
-    Object.keys(labels).forEach(function (key) {
+    order.forEach(function (key) {
       counts[key] = projects.filter(function (item) { return item.category === key; }).length;
     });
     document.querySelectorAll('[data-category-index]').forEach(function (grid) {
-      grid.innerHTML = Object.keys(labels).filter(function (key) { return counts[key] > 0; }).map(function (key, index) {
+      grid.innerHTML = order.filter(function (key) { return counts[key] > 0; }).map(function (key, index) {
         return '<a class="category-card" href="' + files[key] + '"><span class="category-card-top">' +
           String(index + 1).padStart(2, '0') + ' / OTFLW</span><strong>' + esc(labels[key]) +
           '</strong><span class="category-card-bottom">' + String(counts[key]).padStart(2, '0') +
